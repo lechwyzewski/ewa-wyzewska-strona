@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Ewa Wyżewska, Kompas Kariery</title>
+<meta name="claude:search" content="Wzór kompletnej strony coacha i trenerki Kompasu Kariery: strona główna, podstrona testu z ceną i przebiegiem oraz artykuł o badaniach. Podstrony przełącza menu. Duże zdjęcia, kolory brzoskwiniowy, sosnowa zieleń i malinowy. Makieta strony, landing page.">
+<meta name="description" content="Kompas Kariery® z omówieniem w Otwocku i online. Test predyspozycji zawodowych dla młodzieży i dorosłych oraz wsparcie dla rodziców.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<style>
+/* Kolory i kroje: te same wartości wpisz później w Elementorze w Ustawieniach witryny */
+:root{--pine:#17393b;--pine2:#24514f;--peach:#fbe0cb;--peach2:#f5b78f;--rasp:#b8234a;--ink:#1c2b2c;--soft:#4b5d5d;--line:#d9dedc;
+--head:"Newsreader",Georgia,serif;--text:"Figtree",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;color-scheme:light;background:#fff;color:var(--ink);font:17px/1.6 var(--text);overflow-x:clip}
+h1,h2,h3{font-family:var(--head);font-weight:500;line-height:1.08;margin:0;color:var(--pine);text-wrap:balance}
+h1{font-size:clamp(38px,4.4vw,58px);letter-spacing:-.015em}
+h2{font-size:clamp(32px,3.6vw,46px);letter-spacing:-.01em}
+h3{font-size:25px}
+p{margin:0;max-width:62ch}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--rasp);outline-offset:3px;border-radius:4px}
+.in{width:min(1200px,100% - max(10vw,36px));margin-inline:auto}
+section{padding-block:clamp(64px,8vw,116px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 26px;border:0;border-radius:99px;background:var(--rasp);color:#fff;font:600 16px/1.2 var(--text);text-decoration:none;cursor:pointer;transition:background .2s}
+.btn:hover{background:#951a3a}
+.link{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-underline-offset:5px;text-decoration-thickness:1px}
+
+/* Nagłówek */
+header{position:sticky;top:0;z-index:5;background:#fff}
+header .in{display:flex;align-items:center;gap:28px;min-height:72px}
+.logo{font:500 25px/1 var(--head);color:var(--pine);text-decoration:none;margin-right:auto;white-space:nowrap}
+nav{display:flex;align-items:center;gap:26px}
+nav a:not(.btn){text-decoration:none;font-weight:500;font-size:16px;padding-block:10px}
+nav a:not(.btn):hover{text-decoration:underline;text-underline-offset:6px}
+nav .btn{min-height:44px;padding-inline:20px}
+#menu{display:none}
+
+/* Pierwszy ekran */
+.hero{position:relative;padding:0;background:#122a2b;overflow:hidden;color:#fff}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0d2425e8,#0d2425c2 34%,#0d242540 58%,#0d242500 76%)}
+.hero .in{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;min-height:clamp(600px,50vw,900px);padding-block:72px}
+.hero h1{max-width:9.8em;color:#fff}
+.hero p{max-width:min(26em,40vw);margin-top:22px;font-size:19px;line-height:1.55}
+.act{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;margin-top:30px}
+.scene{position:absolute;left:0;bottom:0;width:100%;height:135%;display:block;object-fit:cover;object-position:50% 100%;will-change:transform}
+
+/* Dla kogo */
+.who h2{max-width:15em}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,60px);margin-top:48px}
+.three>div{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.three img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:18px;margin-bottom:12px;display:block}
+.three .link{margin-top:auto}
+
+/* Kompas */
+.kompas{background:var(--pine);color:#e4ecea}
+.kompas h2,.kompas h3{color:#fff}
+.kompas .lead{margin-top:20px;font-size:19px}
+.dial{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,6vw,90px);align-items:center;margin-top:52px}
+.dial img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:20% 50%;border-radius:22px;display:block}
+.areas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px clamp(24px,3vw,44px)}
+.areas p{margin-top:10px}
+@media(max-width:640px){.act{width:100%;flex-direction:column}.areas h3{font-size:21px}}
+.note{margin-top:52px;padding-top:26px;border-top:1px solid #456664;max-width:none}
+
+/* Przebieg */
+.steps{list-style:none;padding:0;margin:52px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.steps li{padding:30px 26px 0 0;position:relative;border-top:2px solid var(--pine)}
+.steps li::before{content:"";position:absolute;top:-10px;left:0;width:18px;height:18px;border-radius:50%;background:var(--pine);box-shadow:0 0 0 6px #fff}
+.steps li:last-child::before{background:var(--rasp)}
+.steps p{margin-top:10px}
+.steps b{display:block;margin-top:12px;font-weight:600;color:var(--pine)}
+
+/* Oferta */
+.offer{background:var(--peach)}
+.offer .lead,.steps-lead{margin-top:18px}
+.plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:46px}
+.plans article{background:#fff;border-radius:20px;padding:30px 26px 26px;display:flex;flex-direction:column}
+.plans .main{background:var(--pine);color:#e4ecea}
+.plans .main h3,.plans .main .price{color:#fff}
+.plans .for{margin-top:8px;color:var(--soft)}.plans .main .for{color:#c3d3d0}
+.price{font:500 42px/1 var(--head);color:var(--pine);margin:26px 0 20px;white-space:nowrap}
+.plans ul{list-style:none;margin:0 0 26px;padding:0;display:grid;gap:9px}
+.plans li{padding-left:24px;position:relative;line-height:1.45}
+.plans li::before{content:"";position:absolute;left:0;top:.42em;width:11px;height:6px;border:solid var(--rasp);border-width:0 0 2px 2px;transform:rotate(-45deg)}
+.plans .main li::before{border-color:var(--peach2)}
+.plans .link{margin-top:auto}
+.small{font-size:15px;margin-top:24px}
+
+/* Warsztaty */
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,6vw,90px);align-items:center}
+.two p{margin-top:18px}
+.two .btn,.two .link{margin-top:24px}
+.two>img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:22px;display:block}
+.about{background:#f3efe9}
+.two>.photo{aspect-ratio:1;object-position:52% 50%}
+.about ul{margin:26px 0 0;padding:0;list-style:none;max-width:62ch}
+.about li{padding:13px 0;border-top:1px solid #d3cbc0}
+
+/* Pytania */
+.faq{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(28px,5vw,80px)}
+details{border-top:1px solid var(--line)}details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:20px 44px 20px 0;position:relative;font:500 22px/1.25 var(--head);color:var(--pine)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:8px;top:14px;font:400 28px/1.2 var(--text);color:var(--rasp)}
+details[open] summary::after{content:"\2212"}
+details p{padding-bottom:24px}
+
+/* Kontakt i stopka */
+.contact{background:var(--pine);color:#e4ecea}
+.contact h2{color:#fff}
+.contact .two{align-items:start}
+.tel{display:block;width:fit-content;font:500 clamp(30px,3.4vw,42px)/1.2 var(--head);color:#fff;margin-top:32px;text-decoration:none}
+form{background:#fff;color:var(--ink);border-radius:22px;padding:clamp(22px,3vw,38px);display:grid;gap:18px}
+label{display:grid;gap:6px;font-weight:500}
+input,select,textarea{width:100%;min-height:48px;padding:11px 14px;border:1px solid #84928f;border-radius:10px;background:#fff;color:var(--ink);font:400 16px/1.4 var(--text)}
+textarea{min-height:104px;resize:vertical}
+#sent{margin:0;font-weight:500;color:var(--rasp)}#sent:empty{display:none}
+footer{background:#102b2d;color:#c3d3d0;padding-block:34px;font-size:15px}
+footer .in{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-between}
+
+@media(max-width:1180px){
+.hero h1{max-width:none}.hero p{max-width:33em}
+.hero .in{min-height:clamp(760px,92vw,900px);justify-content:flex-start;padding-block:52px 300px}
+.hero::after{background:linear-gradient(#0d2425e0,#0d2425b8 52%,#0d242500 80%)}
+.scene{height:118%;object-position:70% 100%}
+.plans{grid-template-columns:repeat(2,minmax(0,1fr))}
+.steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:48px}
+#menu{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--pine);border-radius:99px;background:#fff;color:var(--pine);font:600 16px var(--text);cursor:pointer}
+nav{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;align-items:stretch;gap:0;padding:8px max(5vw,18px) 24px;box-shadow:0 18px 30px #17393b22}
+nav.open{display:flex}nav a:not(.btn){padding-block:12px;border-bottom:1px solid var(--line)}nav .btn{margin-top:18px}
+}
+@media(max-width:820px){
+.dial{grid-template-columns:minmax(0,1fr)}
+.faq{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:640px){
+.three,.two,.plans,.steps{grid-template-columns:minmax(0,1fr)}
+.steps{border-left:2px solid var(--pine);margin-left:9px;row-gap:34px}
+.steps li{border:0;padding:0 0 0 28px}.steps li::before{left:-10px;top:5px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* Tylko podstrona Kompas Kariery */
+nav [aria-current]{text-decoration:underline!important;text-underline-offset:6px}
+.top{background:var(--pine);color:#e4ecea;padding:0;position:relative}
+.top .in{min-height:clamp(560px,44vw,780px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding-block:64px}
+.top h1{color:#fff;max-width:min(10em,42vw)}
+.top p{max-width:min(28em,38vw);margin-top:22px;font-size:19px;line-height:1.55}
+.top>img{position:absolute;inset:0 0 0 auto;width:50%;height:100%;object-fit:cover;object-position:22% 50%}
+.top .link{color:#fff}
+.facts{background:var(--peach);padding-block:34px}
+.facts dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 32px;margin:0}
+.facts dt{font-size:16px;color:var(--soft)}
+.facts dd{margin:4px 0 0;font:500 30px/1.15 var(--head);color:var(--pine)}
+.report{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,6vw,90px);align-items:center}
+.report dl{margin:30px 0 0}.report dl div{padding:18px 0;border-top:1px solid var(--line)}
+.report dt{font:500 23px/1.2 var(--head);color:var(--pine)}.report dd{margin:6px 0 0}
+.sheet{background:#f3efe9;border-radius:22px;padding:clamp(24px,3.4vw,44px)}
+.sheet ul{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:20px}
+.sheet li span{display:flex;justify-content:space-between;gap:12px;font-weight:500}
+.sheet i{display:block;height:12px;margin-top:8px;border-radius:9px;background:linear-gradient(90deg,var(--pine) var(--v),#dcd4c8 var(--v))}
+.sheet li:first-child i{background:linear-gradient(90deg,var(--rasp) var(--v),#dcd4c8 var(--v))}
+.vs{background:var(--pine);color:#e4ecea}.vs h2,.vs h3{color:#fff}
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:46px}
+.cmp>div{border-radius:20px;padding:clamp(24px,3vw,40px);background:#24514f}
+.cmp>div+div{background:var(--peach);color:var(--ink)}.cmp>div+div h3{color:var(--pine)}
+.cmp ul,.fit ul{margin:20px 0 0;padding:0;list-style:none}
+.cmp li{padding:13px 0;border-top:1px solid #ffffff33}.cmp>div+div li{border-color:#17393b2e}
+.cmp h3,.fit h3{font-size:28px}
+.wide{width:100%;aspect-ratio:21/9;object-fit:cover;object-position:50% 45%;border-radius:22px;display:block;margin-top:56px}
+.fit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,6vw,90px);margin-top:44px}
+.fit li{padding:14px 0;border-top:1px solid var(--line)}
+.op{background:#f3efe9}
+.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px}
+.slots div{border:2px dashed #a89d8d;border-radius:20px;padding:28px;min-height:190px;display:flex;flex-direction:column;justify-content:space-between;gap:20px;color:#5b5348}
+.end{background:var(--rasp);color:#fff}.end h2{color:#fff;max-width:14em}.end p{margin-top:18px}
+.end .btn{background:#fff;color:var(--rasp)}.end .btn:hover{background:var(--peach)}.end .link{color:#fff}
+@media(max-width:1180px){.top .in{min-height:0;padding-block:48px 40px}.top h1,.top p{max-width:33em}.top>img{position:static;width:100%;height:clamp(280px,50vw,520px);display:block}}
+@media(max-width:820px){.report{grid-template-columns:minmax(0,1fr)}.facts dl{grid-template-columns:repeat(2,minmax(0,1fr))}.slots{grid-template-columns:minmax(0,1fr)}.slots div{min-height:130px}}
+@media(max-width:640px){.cmp,.fit{grid-template-columns:minmax(0,1fr)}.wide{aspect-ratio:4/3}.facts dd{font-size:25px}}
+/* Podmenu */
+.has{position:relative}.has>a::after{content:"";display:inline-block;width:7px;height:7px;margin:0 0 3px 8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.has>div{position:absolute;top:100%;left:-20px;width:290px;background:#fff;border-radius:0 0 16px 16px;padding:10px 20px 16px;box-shadow:0 18px 34px #17393b2b;display:grid;visibility:hidden;opacity:0;transition:opacity .15s}
+.has:hover>div,.has:focus-within>div{visibility:visible;opacity:1}
+/* Artykuł */
+.view[hidden]{display:none}
+.ahead{background:var(--peach);padding-block:clamp(44px,5vw,76px) clamp(120px,15vw,220px)}
+.ahead h1{max-width:13em;margin-top:10px}.ahead p{margin-top:22px;font-size:20px;line-height:1.55}
+.ahead .by{font-size:16px;color:var(--soft)}
+.lead-img{margin-top:calc(-1*clamp(76px,10vw,150px));position:relative;object-position:50% 25%}
+.text{width:min(720px,100% - max(10vw,36px));margin-inline:auto;font-size:18px;line-height:1.7}
+.lead-img+*,.in+.text{padding-top:48px}
+.text p{margin-top:20px;max-width:none}.text h2{font-size:clamp(28px,3vw,36px);margin-top:56px}
+.text a:not(.btn){text-underline-offset:4px;text-decoration-color:var(--rasp)}
+.eff{margin:36px 0 34px;background:var(--pine);color:#fff;border-radius:22px;padding:clamp(24px,4vw,40px)}
+.eff figcaption{font:500 25px/1.2 var(--head);margin-bottom:8px}
+.eff div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 18px;align-items:end;margin-top:20px;line-height:1.35}
+.eff i{grid-column:1/-1;grid-row:2;height:16px;border-radius:9px;background:linear-gradient(90deg,#8fb9b5 var(--v),#ffffff1f var(--v))}
+.eff b{font:500 30px/1 var(--head)}.eff .best i{background:linear-gradient(90deg,var(--peach2) var(--v),#ffffff1f var(--v))}.eff .best b{color:var(--peach2)}
+.limits{background:#f3efe9;border-radius:22px;padding:clamp(24px,4vw,40px);margin-top:56px}.limits h2{margin:0}
+.limits ul{list-style:none;margin:18px 0 0;padding:0}.limits li{padding:16px 0;border-top:1px solid #d3cbc0}
+.sign{display:flex;align-items:center;gap:18px;margin-top:36px}.sign img{flex:none;width:84px;height:84px;border-radius:50%;object-fit:cover}.sign p{margin:0;line-height:1.4}
+.src{margin:56px 0 clamp(64px,8vw,110px)}.src ol{margin:0;padding:0 0 24px 22px;font-size:16px}.src li{margin-top:10px;overflow-wrap:anywhere}
+.tease{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);margin-top:64px;border-radius:22px;overflow:hidden;background:var(--peach)}
+.tease img{width:100%;height:100%;min-height:260px;object-fit:cover;display:block}
+.tease div{padding:clamp(26px,4vw,52px)}.tease h3{font-size:32px}.tease p{margin:14px 0 12px}
+footer nav{display:flex;position:static;flex-direction:row;flex-wrap:wrap;gap:4px 24px;padding:0;background:none;box-shadow:none}footer nav a:not(.btn){font-size:15px;border:0;padding-block:6px}
+@media(max-width:1180px){.has>div{position:static;width:auto;visibility:visible;opacity:1;box-shadow:none;padding:0 0 0 20px;border-radius:0}.has>a::after{display:none}header nav a:not(.btn){display:block}}
+@media(max-width:640px){.tease{grid-template-columns:minmax(0,1fr)}.text{font-size:17px}}
+</style>
+</head>
+<body>
+<header><div class="in">
+<a class="logo" href="#glowna">Ewa Wyżewska</a>
+<button id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav">
+<div class="has"><a href="#kompas-kariery">Kompas Kariery</a><div>
+<a href="#kompas-kariery">O teście</a><a href="#online">Jak to przebiega</a><a href="#cena">Cena</a><a href="#czy-kompas-dziala">Czy to działa? Badania</a><a href="#pytania-kompas">Pytania o Kompas</a></div></div><a href="#oferta">Oferta</a><a href="#warsztaty">Warsztaty</a><a href="#o-mnie">O mnie</a><a href="#pytania">Pytania</a>
+<a class="btn" href="#kontakt">Umów rozmowę</a>
+</nav></div></header>
+<!-- STRONA GŁÓWNA -->
+<main class="view" id="glowna" data-title="Ewa Wyżewska, Kompas Kariery">
+
+<!-- Elementor: kontener 1, zdjęcie jako tło na całą szerokość + nakładka gradientowa; paralaksa: Tło > Efekty przewijania > Pionowe przewijanie (Pro) -->
+<section class="hero" id="hero">
+<div class="in">
+<h1>Znajdź kierunek, który naprawdę do Ciebie pasuje</h1>
+<p>Jestem Ewa Wyżewska, coach i certyfikowana Trenerka Kompasu Kariery®. Pomagam młodym ludziom odkryć mocne strony, a rodzicom rozmawiać o przyszłości bez presji. Spotykamy się w Otwocku lub online.</p>
+<div class="act"><a class="btn" href="#kontakt">Umów bezpłatną rozmowę</a><a class="link" href="#kompas-kariery">Jak działa Kompas Kariery</a></div>
+</div>
+<img src="img/naglowek-szeroki.jpg" alt="Osoba z plecakiem stoi na rozstaju górskich ścieżek i patrzy na drogowskaz" class="scene">
+</section>
+
+<!-- Elementor: kontener 2, trzy kolumny -->
+<section class="who" id="dla-kogo"><div class="in">
+<h2>Wybór drogi łatwiej zacząć od rozmowy niż od listy zawodów</h2>
+<div class="three">
+<div>
+<img src="img/studenci.jpg" alt="Dwoje młodych ludzi uczy się razem przy oknie" loading="lazy">
+<h3>Młodzież i studenci</h3><p>Wybierasz szkołę, studia albo pierwszą pracę i masz w głowie za dużo opcji lub żadnej. Zobaczysz, co jest Twoją mocną stroną i co daje Ci energię.</p><a class="link" href="#oferta">Zobacz Kompas Młodych</a></div>
+<div>
+<img src="img/rodzice.jpg" alt="Mama rozmawia z nastoletnim synem" loading="lazy">
+<h3>Rodzice nastolatków</h3><p>Chcesz pomóc dziecku, ale rozmowy o przyszłości kończą się milczeniem albo kłótnią. Pokażę Ci, jak wspierać wybór i nie decydować za nie.</p><a class="link" href="#oferta">Zobacz Kompas Rodzinny</a></div>
+<div>
+<img src="img/dorosli.jpg" alt="Dwie kobiety rozmawiają przy kawie" loading="lazy">
+<h3>Dorośli w zmianie</h3><p>Praca przestała cieszyć, wracasz po przerwie albo szukasz swojego kierunku. Sprawdzimy, co chcesz zabrać dalej, a co możesz już zostawić.</p><a class="link" href="#oferta">Zobacz Kompas Dorosłych</a></div>
+</div></div></section>
+
+<!-- Elementor: kontener 3, Kompas Kariery (skrót; całość na podstronie /kompas-kariery/) -->
+<section class="kompas" id="kompas"><div class="in">
+<h2>Czym jest Kompas Kariery®</h2>
+<p class="lead">To test predyspozycji zawodowych z osobistym omówieniem, polska wersja narzędzia Career Direct®. Patrzy na Ciebie z czterech stron naraz, bo dobra praca to coś więcej niż to, co umiesz.</p>
+<div class="dial">
+<img src="img/kompas.jpg" alt="Dłoń z kompasem na tle polnej drogi" loading="lazy">
+<div class="areas">
+<div><h3>Osobowość</h3><p>Jak działasz, podejmujesz decyzje i współpracujesz z ludźmi.</p></div>
+<div><h3>Zainteresowania</h3><p>Co Cię naprawdę ciekawi i do czego wracasz z własnej woli.</p></div>
+<div><h3>Umiejętności</h3><p>Co już potrafisz i co przychodzi Ci łatwiej niż innym.</p></div>
+<div><h3>Wartości</h3><p>Co jest dla Ciebie ważne w życiu i w miejscu pracy.</p></div>
+</div></div>
+<p class="note">Test nie powie Ci, kim masz zostać. Da Ci język do rozmowy o sobie i konkretny punkt wyjścia do decyzji.</p>
+<a class="link" style="margin-top:14px;color:#fff" href="#kompas-kariery">Cena, przebieg i pytania o Kompas Kariery</a><br>
+<a class="link" style="color:#fff" href="#czy-kompas-dziala">Czy to działa? Co mówią badania</a>
+</div></section>
+
+<!-- Elementor: kontener 4, przebieg -->
+<section id="przebieg"><div class="in">
+<h2>Od pierwszej rozmowy do planu</h2>
+<p class="steps-lead">Całość możesz przejść online, z dowolnego miejsca.</p>
+<ol class="steps">
+<li><h3>Rozmowa</h3><p>Opowiadasz, z czym przychodzisz, a ja mówię, czy Kompas będzie dla Ciebie dobry.</p><b>Bezpłatnie, 15–20 minut</b></li>
+<li><h3>Test</h3><p>Dostajesz dostęp do kwestionariusza i wypełniasz go spokojnie u siebie.</p><b>Online, w domu</b></li>
+<li><h3>Omówienie</h3><p>Czytamy razem raport i przekładamy go na Twoją sytuację.</p><b>W Otwocku lub online</b></li>
+<li><h3>Plan</h3><p>Wychodzisz z kierunkami do sprawdzenia i pierwszymi krokami.</p><b>Twój następny krok</b></li>
+</ol></div></section>
+
+<!-- Elementor: kontener 5, cennik -->
+<section class="offer" id="oferta"><div class="in">
+<h2>Wybierz swój Kompas</h2>
+<p class="lead">Każdy pakiet zaczyna się od bezpłatnej rozmowy. Dopiero po niej decydujesz.</p>
+<div class="plans">
+<article><h3>Kompas Młodych</h3><p class="for">Dla uczniów i studentów</p><div class="price">590 zł</div><ul><li>Test Kompas Kariery</li><li>Pełny raport</li><li>Omówienie wyników</li></ul><a class="link" href="#kontakt" data-p="Kompas Młodych">Zapytaj o termin</a></article>
+<article class="main"><h3>Kompas Rodzinny</h3><p class="for">Dla nastolatka i rodzica</p><div class="price">790 zł</div><ul><li>Test, raport i omówienie dla nastolatka</li><li>Osobna rozmowa z rodzicem o tym, jak wspierać wybór</li></ul><a class="btn" style="margin-top:auto" href="#kontakt" data-p="Kompas Rodzinny">Zapytaj o termin</a></article>
+<article><h3>Kompas Dorosłych</h3><p class="for">Dla osób szukających zmiany</p><div class="price">760 zł</div><ul><li>Test Kompas Kariery</li><li>Pełny raport</li><li>Omówienie wyników</li></ul><a class="link" href="#kontakt" data-p="Kompas Dorosłych">Zapytaj o termin</a></article>
+<article><h3>Kompas i działanie</h3><p class="for">Dla tych, którzy chcą wsparcia po teście</p><div class="price">1390 zł</div><ul><li>Test, raport i omówienie</li><li>3 sesje coachingu</li></ul><a class="link" href="#kontakt" data-p="Kompas i działanie">Zapytaj o termin</a></article>
+</div>
+<p class="small">Wersja robocza: nazwy pakietów i ceny są propozycją do zatwierdzenia.</p>
+</div></section>
+
+<!-- Elementor: kontener 6, warsztaty -->
+<section id="warsztaty"><div class="in two">
+<div><h2>Serce do kwadratu, czyli rozmowa, w której obie strony są słyszane</h2>
+<p>Warsztaty komunikacji empatycznej w nurcie Porozumienia bez Przemocy. Uczymy się czterech kroków, które pomagają mówić o swoich potrzebach i słyszeć potrzeby innych: w małżeństwie, z dziećmi i w pracy.</p>
+<p>Pracujemy w Otwocku, w małej grupie do 12 osób, z ćwiczeniami i materiałami.</p>
+<a class="link" href="#kontakt" data-p="Warsztaty">Zapytaj o najbliższą grupę</a></div>
+<img src="img/warsztaty.jpg" alt="Uczestnicy warsztatów siedzą w kręgu i słuchają się nawzajem" loading="lazy">
+</div></section>
+
+<!-- Elementor: kontener 7, o mnie -->
+<section class="about" id="o-mnie"><div class="in two">
+<img src="img/ewa.jpg" alt="Ewa Wyżewska" loading="lazy" class="photo">
+<div><h2>Dzień dobry, jestem Ewa</h2>
+<p>Sama przeszłam zmianę jako kobieta, żona i mama pięciorga dzieci. Wiem, jak trudno usłyszeć siebie, kiedy wszyscy wokół mają dobre rady.</p>
+<p>Dlatego najpierw słucham. Pracuję z ciekawością, otwartością i empatią, a Kompas Kariery daje nam do tej rozmowy solidną mapę.</p>
+<ul><li>Certyfikowana Trenerka Kompasu Kariery®</li><li>Studia podyplomowe z Porozumienia bez Przemocy wg M. Rosenberga</li><li>Terapia Skoncentrowana na Rozwiązaniach, szkolenie podstawowe i zaawansowane</li><li>Kurs coachingu opartego na potrzebach</li><li>Współpraca z Poradnią Betezda w Otwocku</li></ul></div>
+</div></section>
+
+<!-- Elementor: kontener 8, widżet Akordeon -->
+<section id="pytania"><div class="in faq">
+<h2>Zanim się umówisz</h2>
+<div>
+<details open><summary>Czym Kompas różni się od darmowego testu w internecie?</summary><p>Darmowy test kończy się wynikiem. Tutaj wynik jest początkiem: omawiamy raport razem, pytamy, co się zgadza, a co nie, i przekładamy go na konkretne decyzje.</p></details>
+<details><summary>Czy spotkanie online wystarczy?</summary><p>Tak. Test i tak wypełnia się przez internet, a raport omawiamy na wideorozmowie. Jeśli wolisz spotkać się na żywo, zapraszam do Otwocka.</p></details>
+<details><summary>Czy wynik wskaże mi jeden zawód?</summary><p>Nie, i to dobra wiadomość. Raport pokazuje kierunki, które do Ciebie pasują, razem z powodami. Wybór zostaje po Twojej stronie.</p></details>
+<details><summary>Moje dziecko nie chce o tym rozmawiać. Co wtedy?</summary><p>Zacznijmy od rozmowy ze mną, bez dziecka. Czasem wystarczy zmienić sposób pytania, żeby nastolatek sam zechciał spróbować.</p></details>
+</div></div></section>
+
+<!-- Elementor: kontener 9, widżet Formularz -->
+<section class="contact" id="kontakt"><div class="in two">
+<div><h2>Porozmawiajmy, zanim cokolwiek wybierzesz</h2>
+<p>Pierwsza rozmowa jest bezpłatna i do niczego nie zobowiązuje. Zadzwoń albo zostaw wiadomość.</p>
+<a class="tel" href="tel:+48506740425">506 740 425</a><a class="link" style="margin-top:4px" href="mailto:ewawyzewska@gmail.com">ewawyzewska@gmail.com</a>
+<p>Otwock i online</p></div>
+<form id="form">
+<label for="imie">Imię<input id="imie" name="imie" autocomplete="given-name" required></label>
+<label for="kontakt-dane">Telefon lub e-mail<input id="kontakt-dane" name="kontakt" required></label>
+<label for="temat">W czym mogę pomóc?<select id="temat" name="temat"><option>Jeszcze nie wiem</option><option>Kompas Młodych</option><option>Kompas Rodzinny</option><option>Kompas Dorosłych</option><option>Kompas i działanie</option><option>Warsztaty</option></select></label>
+<label for="wiadomosc">Wiadomość<textarea id="wiadomosc" name="wiadomosc"></textarea></label>
+<button class="btn" type="submit">Poproś o rozmowę</button>
+<p id="sent" role="status"></p>
+</form></div></section>
+</main>
+<!-- PODSTRONA: /kompas-kariery/ -->
+<main class="view" id="kompas-kariery" data-title="Kompas Kariery: test z omówieniem">
+
+<!-- Elementor: kontener 1, tekst i zdjęcie -->
+<section class="top"><div class="in">
+<h1>Kompas Kariery®, test predyspozycji zawodowych z omówieniem</h1>
+<p>Sprawdź, w czym masz naturalną łatwość, co Cię ciekawi i czego potrzebujesz w pracy. Potem omówimy wynik we dwoje i zamienimy go w plan. Online albo w Otwocku.</p>
+<div class="act"><a class="btn" href="#kontakt">Umów bezpłatną rozmowę</a><a class="link" href="#cena">Zobacz ceny</a></div>
+</div><img src="img/kompas.jpg" alt="Dłoń z kompasem na tle polnej drogi"></section>
+
+<section class="facts"><div class="in"><dl>
+<div><dt>Cena</dt><dd>od 590 zł</dd></div>
+<div><dt>Test online</dt><dd>60–90 minut</dd></div>
+<div><dt>Omówienie</dt><dd>online lub Otwock</dd></div>
+<div><dt>Pierwsza rozmowa</dt><dd>bezpłatna</dd></div>
+</dl></div></section>
+
+<!-- Elementor: kontener 2, dwie kolumny -->
+<section id="raport"><div class="in report">
+<div><h2>Cztery obszary, jeden raport</h2>
+<dl>
+<div><dt>Osobowość</dt><dd>Jak pracujesz, decydujesz i dogadujesz się z ludźmi.</dd></div>
+<div><dt>Zainteresowania</dt><dd>Które dziedziny naprawdę Cię wciągają.</dd></div>
+<div><dt>Umiejętności</dt><dd>Co przychodzi Ci łatwo i co warto rozwijać.</dd></div>
+<div><dt>Wartości</dt><dd>Czego potrzebujesz, żeby praca miała dla Ciebie sens.</dd></div>
+</dl></div>
+<div class="sheet"><h3>Tak czytamy zainteresowania</h3>
+<ul>
+<li><span>Praca z ludźmi</span><i style="--v:88%"></i></li>
+<li><span>Pisanie i język</span><i style="--v:74%"></i></li>
+<li><span>Przyroda</span><i style="--v:61%"></i></li>
+<li><span>Technika</span><i style="--v:32%"></i></li>
+<li><span>Finanse</span><i style="--v:21%"></i></li>
+</ul>
+<p style="margin-top:28px">Wysoki wynik to nie wyrok, tylko pytanie: gdzie już dziś widać to w Twoim życiu?</p>
+<p class="small">Przykładowe dane. Oryginalny raport wygląda inaczej i obejmuje znacznie więcej.</p></div>
+</div></section>
+
+<!-- Elementor: kontener 3, porównanie -->
+<section class="vs"><div class="in">
+<h2>Darmowy test czy Kompas Kariery</h2>
+<p class="lead" style="margin-top:20px">Darmowe testy są dobre na rozgrzewkę. Kompas ma sens, gdy przed Tobą prawdziwa decyzja.</p>
+<div class="cmp">
+<div><h3>Darmowy test w internecie</h3><ul><li>Kilka lub kilkanaście minut</li><li>Zwykle jeden obszar, na przykład zainteresowania</li><li>Krótki, ogólny opis</li><li>Z wynikiem zostajesz bez wsparcia</li></ul></div>
+<div><h3>Kompas Kariery z Ewą</h3><ul><li>60–90 minut spokojnej pracy z pytaniami</li><li>Cztery obszary sprawdzane razem</li><li>Szczegółowy raport w PDF</li><li>Rozmowa z certyfikowaną trenerką i plan dalszych kroków</li></ul></div>
+</div></div></section>
+
+<!-- Elementor: kontener 4, przebieg -->
+<section id="online"><div class="in">
+<h2>Kompas Kariery online, krok po kroku</h2>
+<p class="steps-lead">Cały proces przejdziesz z domu. Jeśli wolisz rozmowę na żywo, omówienie zrobimy w Otwocku.</p>
+<ol class="steps">
+<li><h3>Rozmowa</h3><p>Sprawdzamy, czy Kompas odpowie na Twoje pytanie.</p><b>15–20 minut, bezpłatnie</b></li>
+<li><h3>Test</h3><p>Dostajesz dostęp i wypełniasz kwestionariusz, kiedy masz spokój.</p><b>60–90 minut, online</b></li>
+<li><h3>Omówienie</h3><p>Przechodzimy przez raport i szukamy tego, co naprawdę się zgadza.</p><b>Wideorozmowa lub Otwock</b></li>
+<li><h3>Plan</h3><p>Wybierasz kierunki do sprawdzenia i pierwsze kroki.</p><b>Raport zostaje z Tobą</b></li>
+</ol>
+<img class="wide" src="img/mlodziez-park.jpg" alt="Grupa nastolatków idzie alejką w parku" loading="lazy">
+</div></section>
+
+<!-- Elementor: kontener 5, cennik -->
+<section class="offer" id="cena"><div class="in">
+<h2>Ile kosztuje Kompas Kariery</h2>
+<p class="lead">Cena obejmuje test, raport i omówienie. Płacisz dopiero, gdy po bezpłatnej rozmowie zdecydujesz się na test.</p>
+<div class="plans">
+<article><h3>Kompas Młodych</h3><p class="for">Dla uczniów i studentów</p><div class="price">590 zł</div><ul><li>Test Kompas Kariery</li><li>Pełny raport</li><li>Omówienie wyników</li></ul><a class="link" href="#kontakt" data-p="Kompas Młodych">Zapytaj o termin</a></article>
+<article class="main"><h3>Kompas Rodzinny</h3><p class="for">Dla nastolatka i rodzica</p><div class="price">790 zł</div><ul><li>Test, raport i omówienie dla nastolatka</li><li>Osobna rozmowa z rodzicem o tym, jak wspierać wybór</li></ul><a class="btn" style="margin-top:auto" href="#kontakt" data-p="Kompas Rodzinny">Zapytaj o termin</a></article>
+<article><h3>Kompas Dorosłych</h3><p class="for">Dla osób szukających zmiany</p><div class="price">760 zł</div><ul><li>Test Kompas Kariery</li><li>Pełny raport</li><li>Omówienie wyników</li></ul><a class="link" href="#kontakt" data-p="Kompas Dorosłych">Zapytaj o termin</a></article>
+<article><h3>Kompas i działanie</h3><p class="for">Dla tych, którzy chcą wsparcia po teście</p><div class="price">1390 zł</div><ul><li>Test, raport i omówienie</li><li>3 sesje coachingu</li></ul><a class="link" href="#kontakt" data-p="Kompas i działanie">Zapytaj o termin</a></article>
+</div>
+<p class="small">Wersja robocza: nazwy pakietów i ceny są propozycją do zatwierdzenia.</p>
+</div></section>
+
+<!-- Elementor: kontener 6 -->
+<section id="czy-warto"><div class="in">
+<h2>Czy warto?</h2>
+<div class="fit">
+<div><h3>Tak, jeśli</h3><ul><li>wybierasz szkołę, studia lub pierwszą pracę</li><li>myślisz o zmianie zawodu i chcesz mieć konkret</li><li>znasz swoje mocne strony tylko z opinii innych</li><li>chcesz pomóc dziecku, ale nie wybierać za nie</li></ul></div>
+<div><h3>Lepiej poczekaj, jeśli</h3><ul><li>masz mniej niż 14–15 lat</li><li>przechodzisz właśnie poważny kryzys zdrowotny lub psychiczny</li><li>szukasz testu, który podejmie decyzję za Ciebie</li><li>ktoś Cię do tego zmusza</li></ul></div>
+</div>
+<div class="tease"><img src="img/rozmowa.jpg" alt="Dwie kobiety rozmawiają przy oknie" loading="lazy"><div><h3>Czy to działa? Co mówią badania</h3><p>Sprawdź, jak stabilne są wyniki testu, dlaczego rozmowa daje więcej niż sam raport i czego badania jeszcze nie wiedzą.</p><a class="link" href="#czy-kompas-dziala">Przeczytaj artykuł</a></div></div></div></section>
+
+<!-- Elementor: kontener 7, opinie (widżet Referencje) -->
+<section class="op" id="opinie"><div class="in">
+<h2>Opinie</h2>
+<p style="margin-top:18px">Miejsce na prawdziwe opinie pierwszych klientów. Sekcję pokażemy na stronie dopiero, gdy będą gotowe.</p>
+<div class="slots">
+<div><span>Opinia nastolatka lub studenta</span><span>Imię, wiek, za zgodą</span></div>
+<div><span>Opinia rodzica</span><span>Imię, miejscowość, za zgodą</span></div>
+<div><span>Opinia osoby dorosłej</span><span>Imię, zawód, za zgodą</span></div>
+</div></div></section>
+
+<!-- Elementor: kontener 8, widżet Akordeon -->
+<section id="pytania-kompas"><div class="in faq">
+<h2>Pytania o Kompas Kariery</h2>
+<div>
+<details open><summary>Czy Kompas Kariery można zrobić za darmo?</summary><p>Nie. Płacisz za test, raport i omówienie z trenerką. Bezpłatna jest pierwsza rozmowa, w której sprawdzimy, czy to narzędzie dla Ciebie.</p></details>
+<details><summary>Czy wersja online jest gorsza od spotkania na żywo?</summary><p>Test jest dokładnie ten sam, bo każdy wypełnia go przez internet. Różni się tylko miejsce rozmowy: wideorozmowa albo spotkanie w Otwocku.</p></details>
+<details><summary>Od jakiego wieku można zrobić test?</summary><p>Najczęściej poleca się go od 15. roku życia, a nie poleca przed 14. Osoba niepełnoletnia potrzebuje zgody rodzica lub opiekuna.</p></details>
+<details><summary>Czy skuteczność Kompasu potwierdzają badania?</summary><p>Częściowo. Dane o stabilności wyników pochodzą od twórców testu, a niezależne badania potwierdzają wartość rozmowy z doradcą. Wszystko ze źródłami opisuję w artykule <a href="#czy-kompas-dziala">Czy Kompas Kariery działa?</a></p></details>
+<details><summary>Czy to test psychologiczny?</summary><p>Nie. To narzędzie doradztwa zawodowego. Nie stawia diagnozy i nie zastępuje pomocy psychologa.</p></details>
+<details><summary>Czy Kompas Kariery to to samo co Career Direct?</summary><p>Tak. Kompas Kariery® to polska nazwa narzędzia Career Direct®, używanego w ponad 80 krajach.</p></details>
+<details><summary>Czy to ma związek z projektem Kompas Kariery w OHP?</summary><p>Nie. Projekty Ochotniczych Hufców Pracy mają podobną nazwę, ale to osobna inicjatywa.</p></details>
+</div></div></section>
+
+<section class="end"><div class="in">
+<h2>Nie wiesz, czy to dla Ciebie? Zacznijmy od rozmowy</h2>
+<p>15–20 minut, bez opłat i bez zobowiązań.</p>
+<div class="act"><a class="btn" href="#kontakt">Umów bezpłatną rozmowę</a><a class="link" href="tel:+48506740425">506 740 425</a></div>
+</div></section>
+</main>
+<!-- PODSTRONA: /kompas-kariery/czy-dziala/ (wpis lub strona podrzędna) -->
+<main class="view" id="czy-kompas-dziala" data-title="Czy Kompas Kariery działa? Co mówią badania">
+<article>
+<section class="ahead"><div class="in">
+<a class="link" href="#kompas-kariery">Kompas Kariery</a>
+<h1>Czy Kompas Kariery działa? Co mówią badania</h1>
+<p>Według badań twórców wyniki Kompasu Kariery są dość stabilne w czasie i w większości zgodne z uznanymi testami. Najwięcej daje jednak wtedy, gdy raport omawiasz z drugim człowiekiem. Tak w skrócie wyglądają dostępne dane.</p>
+<p class="by">Ewa Wyżewska, około 4 minuty czytania</p>
+</div></section>
+<div class="in"><img class="wide lead-img" src="img/rozmowa.jpg" alt="Dwie kobiety rozmawiają przy oknie"></div>
+<div class="text">
+<p>„Czy to działa?” to dobre pytanie, zwłaszcza gdy jesteś rodzicem. Test kosztuje, a decyzja o szkole lub pracy jest ważna. Dlatego opisuję tu także to, czego badania nie mówią.</p>
+<h2>Co bada Kompas Kariery</h2>
+<p>Kompas Kariery® to polska wersja amerykańskiego narzędzia Career Direct®. Powstaje ono od 1990 roku, a <a href="https://careerdirect.org/faqs">pierwsza wersja ukazała się w 1995 roku</a>. Test patrzy na cztery obszary: osobowość, zainteresowania, umiejętności i wartości.</p>
+<p>To ważne, bo same zdolności nie wystarczą. Można być świetnym z matematyki i męczyć się w pracy z liczbami. Dopiero cztery obszary razem pokazują, gdzie możesz pracować dobrze i z chęcią.</p>
+<h2>Czy wynikom można ufać</h2>
+<p>Dobry test powinien spełniać dwa warunki. Po pierwsze, dawać podobny wynik, gdy powtórzysz go po jakimś czasie. Po drugie, mierzyć to, co obiecuje.</p>
+<p><strong>Stabilność.</strong> Twórcy testu poprosili 50 osób o wypełnienie go ponownie po roku. Zgodność wyników wyniosła średnio 0,83 dla osobowości i 0,86 dla zainteresowań, gdzie 1 oznacza pełną zgodność (<a href="https://www.slideshare.net/mdikey/cd-rd-technical-manual">podręcznik techniczny, 2011</a>). U studentów badanych po trzech latach zgodność była niższa: 0,58 i 0,69. Nic dziwnego, bo młodzi ludzie się zmieniają. Dlatego wynik nastolatka traktuję jako punkt wyjścia, a nie etykietę na całe życie.</p>
+<p><strong>Trafność.</strong> Wyniki porównano z uznanymi testami psychologicznymi. Ekstrawersja w Kompasie zgadza się z tą samą cechą w teście NEO-PI-R na poziomie 0,82, a systematyczność z sumiennością na poziomie 0,78. Nie wszystkie skale wypadają tak dobrze. Dla innowacyjności i otwartości było to 0,47.</p>
+<p><strong>Zdanie klientów.</strong> Według <a href="https://careerdirect.org/?language_code=PL">strony Career Direct</a> 9 na 10 osób czuło się po teście pewniej co do kierunku kariery lub nauki, a 95% poleciłoby go innym. To dane producenta. Strona nie podaje, ile osób zapytano.</p>
+<h2>Dlaczego nie wystarczy sam test</h2>
+<p>Tu badania są najciekawsze. W 2017 roku zespół Susan Whiston podsumował <a href="https://isidl.com/wp-content/uploads/2017/10/E4971-ISIDL.pdf">57 badań nad pomocą w wyborze zawodu</a>, w których wzięły udział 7364 osoby. Badania nie dotyczyły samego Kompasu, tylko różnych form doradztwa.</p>
+<p>Przeciętna osoba, która dostała takie wsparcie, wypadała lepiej niż około 64% osób bez wsparcia. Duże znaczenie miało jednak to, kto lub co pomagało:</p>
+</div>
+<div class="text"><figure class="eff"><figcaption>Siła efektu różnych form pomocy</figcaption>
+<div><span>Sam program komputerowy</span><i style="--v:8.75%"></i><b>0,07</b></div>
+<div><span>Średnia ze wszystkich form</span><i style="--v:43.75%"></i><b>0,35</b></div>
+<div class="best"><span>Rozmowa indywidualna z doradcą</span><i style="--v:96.25%"></i><b>0,77</b></div>
+</figure>
+<p>W badaniach społecznych około 0,2 uznaje się za efekt mały, 0,5 za średni, a 0,8 za duży. Wynik dla rozmowy i dla programu komputerowego opiera się tylko na dwóch badaniach w każdej grupie, więc to wskazówka, a nie dowód. Kierunek jest jednak czytelny: ekran bez człowieka daje niewiele.</p>
+<p>Dlatego nie wysyłam samego raportu. Czytamy go razem, sprawdzamy, co się zgadza, i szukamy przykładów w Twoim życiu.</p>
+<h2>Czy dopasowanie do pracy naprawdę ma znaczenie</h2>
+<p>Tak. <a href="https://experts.illinois.edu/en/publications/interest-congruence-and-performance-revisiting-recent-meta-analyt/">Analiza 92 badań z 2017 roku</a> pokazała, że dopasowanie zainteresowań do pracy wiąże się z lepszymi wynikami (korelacja 0,32). To związek dwa razy silniejszy niż dla samych zainteresowań, bez porównania ich z pracą (0,16).</p>
+<p>Wcześniejszy <a href="https://www.psychologicalscience.org/news/releases/employees-interests-predict-how-they-will-perform-on-the-job.html">przegląd 60 badań</a> wskazał coś ważnego dla maturzystów. Studenci, których zainteresowania pasowały do kierunku, częściej na nim zostawali i mieli dobre oceny.</p>
+<div class="limits"><h2>Czego badania nie mówią</h2>
+<ul>
+<li><strong>Dane o samym teście pochodzą od jego twórców.</strong> Nie udało się znaleźć niezależnego badania, które sprawdza, jak po latach radzą sobie osoby po Kompasie Kariery.</li>
+<li><strong>Liczby pochodzą z USA.</strong> Nie udało się znaleźć opublikowanych danych dla polskiej wersji.</li>
+<li><strong>Żaden test nie przewidzi przyszłości.</strong> Kompas nie powie Ci, kim masz zostać, i nie zastąpi pomocy psychologa.</li>
+</ul></div>
+<h2>Dlaczego mimo to wybrałam Kompas Kariery</h2>
+<p>Bo łączy dwie rzeczy, za którymi przemawiają badania: szukanie dopasowania do pracy i rozmowę o wyniku. Do tego patrzy na cztery obszary naraz, a nie tylko na zainteresowania. Test porządkuje to, co o sobie przeczuwasz. Rozmowa pomaga zamienić to w decyzję.</p>
+<p>Jeśli zastanawiasz się, czy to coś dla Ciebie lub Twojego dziecka, zacznijmy od bezpłatnej rozmowy. Spotkamy się online albo w Otwocku. Powiem Ci też szczerze, jeśli uznam, że test nie jest Ci teraz potrzebny.</p>
+<div class="sign"><img src="img/ewa.jpg" alt="Ewa Wyżewska" loading="lazy"><p><strong>Ewa Wyżewska</strong><br>coach i certyfikowana Trenerka Kompasu Kariery®</p></div>
+<div class="act"><a class="btn" href="#kontakt">Umów bezpłatną rozmowę</a><a class="link" href="#cena">Zobacz ceny</a></div>
+<details class="src"><summary>Źródła</summary><ol>
+<li>Noble, Stokes, Boyles (2011), <a href="https://www.slideshare.net/mdikey/cd-rd-technical-manual">Career Direct: Research and Development Technical Manual</a>, Crown Financial Ministries.</li>
+<li>Career Direct, <a href="https://careerdirect.org/about/r-and-d?language_code=PL">Badania i rozwój</a>.</li>
+<li>Career Direct, <a href="https://careerdirect.org/faqs">Pytania i odpowiedzi</a>.</li>
+<li>Whiston i in. (2017), <a href="https://isidl.com/wp-content/uploads/2017/10/E4971-ISIDL.pdf">Effectiveness of career choice interventions: A meta-analytic replication and extension</a>, Journal of Vocational Behavior.</li>
+<li><a href="https://experts.illinois.edu/en/publications/interest-congruence-and-performance-revisiting-recent-meta-analyt/">Interest congruence and performance: Revisiting recent meta-analytic findings</a> (2017), Journal of Vocational Behavior, t. 98.</li>
+<li>Nye i in. (2012), <a href="https://www.psychologicalscience.org/news/releases/employees-interests-predict-how-they-will-perform-on-the-job.html">omówienie przeglądu 60 badań</a>, Perspectives on Psychological Science.</li>
+</ol></details>
+</div></article></main>
+<footer><div class="in"><span>© 2027 Ewa Wyżewska</span><nav aria-label="Stopka"><a href="#glowna">Strona główna</a><a href="#kompas-kariery">Kompas Kariery</a><a href="#czy-kompas-dziala">Co mówią badania</a><a href="#kontakt">Kontakt</a></nav><span>Kompas Kariery® i Career Direct® są znakami ich właścicieli</span></div></footer>
+<script>
+{
+/* Tylko wzór: trzy podstrony w jednym pliku. W WordPressie będą to osobne strony. */
+const views=[...document.querySelectorAll('.view')];
+const go=()=>{
+const el=document.getElementById(location.hash.slice(1))||views[0],v=el.closest('.view')||views[0];
+views.forEach(x=>{x.hidden=x!==v});
+document.title=v.dataset.title;
+document.querySelectorAll('header nav a').forEach(a=>a.getAttribute('href')==='#'+v.id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+if(document.activeElement&&document.activeElement.closest('.has'))document.activeElement.blur();
+if(el===v)scrollTo({top:0,behavior:'instant'});else el.scrollIntoView({behavior:'instant'});
+};
+addEventListener('hashchange',go);go();addEventListener('load',()=>{if(location.hash)go()});
+/* Paralaksa: zdjęcie przewija się wolniej niż strona */
+const hero=document.getElementById('hero'),pic=hero&&hero.querySelector('.scene');
+if(pic&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+let wait=false;
+const move=()=>{wait=false;const y=Math.min(Math.max(scrollY,0),hero.offsetHeight),room=pic.offsetHeight-hero.offsetHeight;pic.style.transform=`translate3d(0,${Math.min(y*.35,room)}px,0)`};
+addEventListener('scroll',()=>{if(!wait){wait=true;requestAnimationFrame(move)}},{passive:true});move();
+}
+const m=document.getElementById('menu'),n=document.getElementById('nav');
+const set=o=>{n.classList.toggle('open',o);m.setAttribute('aria-expanded',o);m.textContent=o?'Zamknij':'Menu'};
+m.addEventListener('click',()=>set(!n.classList.contains('open')));
+n.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
+document.querySelectorAll('[data-p]').forEach(a=>a.addEventListener('click',()=>{document.getElementById('temat').value=a.dataset.p}));
+document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();document.getElementById('sent').textContent='To wzór strony, więc wiadomość nie została wysłana. Formularz zadziała po przeniesieniu do WordPressa.'});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>e.value,ids=['imie','kontakt-dane','temat','wiadomosc'];h?.snapshot(()=>ids.map(i=>v($(i))));h?.ready?.(d=>{if(Array.isArray(d))ids.forEach((i,k)=>{if(typeof d[k]==='string')$(i).value=d[k]})});</script>
+</body>
+</html>
