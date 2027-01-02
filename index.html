@@ -121,6 +121,20 @@ form{background:#fff;color:var(--ink);border-radius:22px;padding:clamp(22px,3vw,
 label{display:grid;gap:6px;font-weight:500}
 input,select,textarea{width:100%;min-height:48px;padding:11px 14px;border:1px solid #84928f;border-radius:10px;background:#fff;color:var(--ink);font:400 16px/1.4 var(--text)}
 textarea{min-height:104px;resize:vertical}
+fieldset{border:0;margin:0;padding:0;min-width:0}legend{padding:0;margin-bottom:10px;font-weight:500}
+[hidden]{display:none!important}
+.picks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pick:first-child{grid-column:1/-1}
+.pick{position:relative;display:block;cursor:pointer}
+.pick input{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;opacity:0;cursor:pointer}
+.pick .nb{display:inline;padding:0;border:0;white-space:nowrap}
+.pick input+span{display:block;height:100%;padding:12px 14px;border:1px solid #84928f;border-radius:12px;line-height:1.35}
+.pick b{display:block;font-weight:600}.pick small{font-size:15px;font-weight:400;color:var(--soft)}
+.pick input:hover+span{border-color:var(--pine)}
+.pick input:checked+span{border-color:var(--pine);box-shadow:inset 0 0 0 1px var(--pine);background:var(--peach)}.pick input:checked+span small{color:var(--ink)}
+.pick input:focus-visible+span{outline:3px solid var(--rasp);outline-offset:2px}
+.where{display:flex;flex-wrap:wrap;gap:4px 24px}
+.tick{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:400;cursor:pointer}
+.tick input{width:20px;height:20px;min-height:0;margin:0;padding:0;flex:none;accent-color:var(--pine)}#rodzic{margin-top:8px}
 #sent{margin:0;font-weight:500;color:var(--rasp)}#sent:empty{display:none}
 footer{background:#102b2d;color:#c3d3d0;padding-block:34px;font-size:15px}
 footer .in{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-between}
@@ -142,6 +156,7 @@ nav.open{display:flex}nav a:not(.btn){padding-block:12px;border-bottom:1px solid
 }
 @media(max-width:640px){
 .three,.two,.plans,.steps{grid-template-columns:minmax(0,1fr)}
+
 .steps{border-left:2px solid var(--pine);margin-left:9px;row-gap:34px}
 .steps li{border:0;padding:0 0 0 28px}.steps li::before{left:-10px;top:5px}
 }
@@ -329,11 +344,25 @@ footer nav{display:flex;position:static;flex-direction:row;flex-wrap:wrap;gap:4p
 <a class="tel" href="tel:+48506740425">506 740 425</a><a class="link" style="margin-top:4px" href="mailto:ewawyzewska@gmail.com">ewawyzewska@gmail.com</a>
 <p>Otwock i online</p></div>
 <form id="form">
+<fieldset><legend>Który Kompas Cię interesuje?</legend><div class="picks">
+<label class="pick"><input type="radio" name="temat" value="Jeszcze nie wiem" checked><span><b>Jeszcze nie wiem</b><small>Doradź mi, co wybrać</small></span></label>
+<label class="pick"><input type="radio" name="temat" value="Kompas Młodych"><span><b>Kompas Młodych</b><small>Uczniowie <span class="nb">16–20 lat</span><br>790 zł</small></span></label>
+<label class="pick"><input type="radio" name="temat" value="Kompas Studentów"><span><b>Kompas Studentów</b><small>Studenci<br>890 zł</small></span></label>
+<label class="pick"><input type="radio" name="temat" value="Kompas Dorosłych"><span><b>Kompas Dorosłych</b><small>Osoby w zmianie<br>990 zł</small></span></label>
+<label class="pick"><input type="radio" name="temat" value="Kompas Małżeński"><span><b>Kompas Małżeński</b><small>Pary<br>1900 zł</small></span></label>
+<label class="pick"><input type="radio" name="temat" value="Kompas i działanie"><span><b>Kompas i działanie</b><small>Z 3 sesjami coachingu<br>1490 zł</small></span></label>
+<label class="pick"><input type="radio" name="temat" value="Warsztaty"><span><b>Warsztaty</b><small>Serce do kwadratu</small></span></label>
+</div>
+<label class="tick" id="rodzic" hidden><input type="checkbox" name="rodzic" value="tak"><span>Chcę też osobną rozmowę z rodzicem (+150 zł)</span></label></fieldset>
+<fieldset><legend>Gdzie się spotkamy?</legend><div class="where">
+<label class="tick"><input type="radio" name="miejsce" value="Online" checked><span>Online</span></label>
+<label class="tick"><input type="radio" name="miejsce" value="W Otwocku"><span>W Otwocku</span></label>
+<label class="tick"><input type="radio" name="miejsce" value="Obojętnie"><span>Obojętnie</span></label>
+</div></fieldset>
 <label for="imie">Imię<input id="imie" name="imie" autocomplete="given-name" required></label>
 <label for="kontakt-dane">Telefon lub e-mail<input id="kontakt-dane" name="kontakt" required></label>
-<label for="temat">W czym mogę pomóc?<select id="temat" name="temat"><option>Jeszcze nie wiem</option><option>Kompas Młodych</option><option>Kompas Studentów</option><option>Kompas Dorosłych</option><option>Kompas Małżeński</option><option>Kompas i działanie</option><option>Warsztaty</option></select></label>
-<label for="wiadomosc">Wiadomość<textarea id="wiadomosc" name="wiadomosc"></textarea></label>
-<button class="btn" type="submit">Poproś o rozmowę</button>
+<label for="wiadomosc">Wiadomość (nieobowiązkowo)<textarea id="wiadomosc" name="wiadomosc" placeholder="Na przykład: córka wybiera rozszerzenia w liceum"></textarea></label>
+<button class="btn" type="submit">Poproś o bezpłatną rozmowę</button>
 <p id="sent" role="status"></p>
 </form></div></section>
 </main>
@@ -527,10 +556,22 @@ const m=document.getElementById('menu'),n=document.getElementById('nav');
 const set=o=>{n.classList.toggle('open',o);m.setAttribute('aria-expanded',o);m.textContent=o?'Zamknij':'Menu'};
 m.addEventListener('click',()=>set(!n.classList.contains('open')));
 n.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
-document.querySelectorAll('[data-p]').forEach(a=>a.addEventListener('click',()=>{document.getElementById('temat').value=a.dataset.p}));
-document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();document.getElementById('sent').textContent='To wzór strony, więc wiadomość nie została wysłana. Formularz zadziała po przeniesieniu do WordPressa.'});
+const form=document.getElementById('form');
+const extra=()=>{document.getElementById('rodzic').hidden=form.temat.value!=='Kompas Młodych'};
+form.addEventListener('change',extra);extra();
+document.querySelectorAll('[data-p]').forEach(a=>a.addEventListener('click',()=>{form.temat.value=a.dataset.p;extra()}));
+/* Na razie formularz otwiera gotowy e-mail. Po wdrożeniu: widżet Formularz w Elementorze albo usługa do formularzy. */
+form.addEventListener('submit',e=>{
+e.preventDefault();
+const t=form.temat.value,lines=['Interesuje mnie: '+t];
+if(t==='Kompas Młodych'&&form.rodzic.checked)lines.push('Dodatkowo: osobna rozmowa z rodzicem');
+lines.push('Spotkanie: '+form.miejsce.value,'Imię: '+form.imie.value,'Kontakt: '+form.kontakt.value);
+if(form.wiadomosc.value.trim())lines.push('',form.wiadomosc.value.trim());
+location.href='mailto:ewawyzewska@gmail.com?subject='+encodeURIComponent('Zapytanie ze strony: '+t)+'&body='+encodeURIComponent(lines.join('\r\n'));
+document.getElementById('sent').textContent='Otwieram gotowy e-mail w Twojej poczcie. Kliknij w nim „Wyślij”. Jeśli nic się nie otworzyło, zadzwoń: 506 740 425.';
+});
 }
 </script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>e.value,ids=['imie','kontakt-dane','temat','wiadomosc'];h?.snapshot(()=>ids.map(i=>v($(i))));h?.ready?.(d=>{if(Array.isArray(d))ids.forEach((i,k)=>{if(typeof d[k]==='string')$(i).value=d[k]})});</script>
+<script type="module">const h=self.claude?.hot,f=document.getElementById('form'),ids=['imie','kontakt','temat','miejsce','wiadomosc'];h?.snapshot(()=>ids.map(i=>f[i].value));h?.ready?.(d=>{if(Array.isArray(d)){ids.forEach((i,k)=>{if(typeof d[k]==='string')f[i].value=d[k]});f.dispatchEvent(new Event('change'))}});</script>
 </body>
 </html>
