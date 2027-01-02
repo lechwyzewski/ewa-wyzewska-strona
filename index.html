@@ -77,8 +77,11 @@ nav .btn{min-height:44px;padding-inline:20px}
 /* Oferta */
 .offer{background:var(--peach)}
 .offer .lead,.steps-lead{margin-top:18px}
-.plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:46px}
+.plans{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;margin-top:46px}
 .plans article{background:#fff;border-radius:20px;padding:30px 26px 26px;display:flex;flex-direction:column}
+.plans article{grid-column:span 2}.plans article:nth-child(n+4){grid-column:span 3}
+.plans .extra{margin:0 0 26px;padding-top:16px;border-top:1px solid #ffffff38;line-height:1.45}.plans .extra b{white-space:nowrap}
+.plans .btn{margin-top:auto}
 .plans .main{background:var(--pine);color:#e4ecea}
 .plans .main h3,.plans .main .price{color:#fff}
 .plans .for{margin-top:8px;color:var(--soft)}.plans .main .for{color:#c3d3d0}
@@ -127,7 +130,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-betwe
 .hero .in{min-height:clamp(760px,92vw,900px);justify-content:flex-start;padding-block:52px 300px}
 .hero::after{background:linear-gradient(#0d2425e0,#0d2425b8 52%,#0d242500 80%)}
 .scene{height:118%;object-position:70% 100%}
-.plans{grid-template-columns:repeat(2,minmax(0,1fr))}
+.plans{grid-template-columns:repeat(2,minmax(0,1fr))}.plans article:nth-child(n){grid-column:auto}.plans article:first-child{grid-column:1/-1}
 .steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:48px}
 #menu{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--pine);border-radius:99px;background:#fff;color:var(--pine);font:600 16px var(--text);cursor:pointer}
 nav{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;align-items:stretch;gap:0;padding:8px max(5vw,18px) 24px;box-shadow:0 18px 30px #17393b22}
@@ -241,10 +244,10 @@ footer nav{display:flex;position:static;flex-direction:row;flex-wrap:wrap;gap:4p
 <div class="three">
 <div>
 <img src="img/studenci.jpg" alt="Dwoje młodych ludzi uczy się razem przy oknie" loading="lazy">
-<h3>Młodzież i studenci</h3><p>Wybierasz szkołę, studia albo pierwszą pracę i masz w głowie za dużo opcji lub żadnej. Zobaczysz, co jest Twoją mocną stroną i co daje Ci energię.</p><a class="link" href="#oferta">Zobacz Kompas Młodych</a></div>
+<h3>Młodzież i studenci</h3><p>Wybierasz rozszerzenia, studia albo pierwszą pracę i masz w głowie za dużo opcji lub żadnej. Zobaczysz, co jest Twoją mocną stroną i co daje Ci energię.</p><a class="link" href="#oferta">Zobacz Kompas Młodych i Studentów</a></div>
 <div>
 <img src="img/rodzice.jpg" alt="Mama rozmawia z nastoletnim synem" loading="lazy">
-<h3>Rodzice nastolatków</h3><p>Chcesz pomóc dziecku, ale rozmowy o przyszłości kończą się milczeniem albo kłótnią. Pokażę Ci, jak wspierać wybór i nie decydować za nie.</p><a class="link" href="#oferta">Zobacz Kompas Rodzinny</a></div>
+<h3>Rodzice nastolatków</h3><p>Chcesz pomóc dziecku, ale rozmowy o przyszłości kończą się milczeniem albo kłótnią. Pokażę Ci, jak wspierać wybór i nie decydować za nie.</p><a class="link" href="#oferta">Zobacz Kompas Młodych</a></div>
 <div>
 <img src="img/dorosli.jpg" alt="Dwie kobiety rozmawiają przy kawie" loading="lazy">
 <h3>Dorośli w zmianie</h3><p>Praca przestała cieszyć, wracasz po przerwie albo szukasz swojego kierunku. Sprawdzimy, co chcesz zabrać dalej, a co możesz już zostawić.</p><a class="link" href="#oferta">Zobacz Kompas Dorosłych</a></div>
@@ -283,12 +286,12 @@ footer nav{display:flex;position:static;flex-direction:row;flex-wrap:wrap;gap:4p
 <h2>Wybierz swój Kompas</h2>
 <p class="lead">Każdy pakiet zaczyna się od bezpłatnej rozmowy. Dopiero po niej decydujesz.</p>
 <div class="plans">
-<article><h3>Kompas Młodych</h3><p class="for">Dla uczniów i studentów</p><div class="price">590 zł</div><ul><li>Test Kompas Kariery</li><li>Pełny raport</li><li>Omówienie wyników</li></ul><a class="link" href="#kontakt" data-p="Kompas Młodych">Zapytaj o termin</a></article>
-<article class="main"><h3>Kompas Rodzinny</h3><p class="for">Dla nastolatka i rodzica</p><div class="price">790 zł</div><ul><li>Test, raport i omówienie dla nastolatka</li><li>Osobna rozmowa z rodzicem o tym, jak wspierać wybór</li></ul><a class="btn" style="margin-top:auto" href="#kontakt" data-p="Kompas Rodzinny">Zapytaj o termin</a></article>
-<article><h3>Kompas Dorosłych</h3><p class="for">Dla osób szukających zmiany</p><div class="price">760 zł</div><ul><li>Test Kompas Kariery</li><li>Pełny raport</li><li>Omówienie wyników</li></ul><a class="link" href="#kontakt" data-p="Kompas Dorosłych">Zapytaj o termin</a></article>
-<article><h3>Kompas i działanie</h3><p class="for">Dla tych, którzy chcą wsparcia po teście</p><div class="price">1390 zł</div><ul><li>Test, raport i omówienie</li><li>3 sesje coachingu</li></ul><a class="link" href="#kontakt" data-p="Kompas i działanie">Zapytaj o termin</a></article>
+<article class="main"><h3>Kompas Młodych</h3><p class="for">Dla uczniów w wieku 16–20 lat, którzy szukają kierunku. Które rozszerzenia wybrać? Które studia?</p><div class="price">790 zł</div><ul><li>Test Kompas Kariery</li><li>Pełny raport</li><li>Omówienie wyników w obecności rodzica lub rodziców</li></ul><p class="extra">Opcja dodatkowa: osobna rozmowa z rodzicem o tym, jak wspierać wybór, <b>150 zł</b></p><a class="btn" href="#kontakt" data-p="Kompas Młodych">Zapytaj o termin</a></article>
+<article><h3>Kompas Studentów</h3><p class="for">Dla studentów</p><div class="price">890 zł</div><ul><li>Test Kompas Kariery</li><li>Pełny raport</li><li>Omówienie wyników</li></ul><a class="link" href="#kontakt" data-p="Kompas Studentów">Zapytaj o termin</a></article>
+<article><h3>Kompas Dorosłych</h3><p class="for">Dla osób szukających zmiany</p><div class="price">990 zł</div><ul><li>Test Kompas Kariery</li><li>Pełny raport</li><li>Omówienie wyników</li></ul><a class="link" href="#kontakt" data-p="Kompas Dorosłych">Zapytaj o termin</a></article>
+<article><h3>Kompas Małżeński</h3><p class="for">Dla par szukających rozwiązań budujących ich relację</p><div class="price">1900 zł</div><ul><li>Test Kompas Kariery dla każdego z Was</li><li>Pełne raporty</li><li>Omówienie wyników</li><li>Coaching relacji</li></ul><a class="link" href="#kontakt" data-p="Kompas Małżeński">Zapytaj o termin</a></article>
+<article><h3>Kompas i działanie</h3><p class="for">Dla tych, którzy chcą wsparcia po teście</p><div class="price">1490 zł</div><ul><li>Test, raport i omówienie</li><li>3 sesje coachingu</li></ul><a class="link" href="#kontakt" data-p="Kompas i działanie">Zapytaj o termin</a></article>
 </div>
-<p class="small">Wersja robocza: nazwy pakietów i ceny są propozycją do zatwierdzenia.</p>
 </div></section>
 
 <!-- Elementor: kontener 6, warsztaty -->
@@ -328,7 +331,7 @@ footer nav{display:flex;position:static;flex-direction:row;flex-wrap:wrap;gap:4p
 <form id="form">
 <label for="imie">Imię<input id="imie" name="imie" autocomplete="given-name" required></label>
 <label for="kontakt-dane">Telefon lub e-mail<input id="kontakt-dane" name="kontakt" required></label>
-<label for="temat">W czym mogę pomóc?<select id="temat" name="temat"><option>Jeszcze nie wiem</option><option>Kompas Młodych</option><option>Kompas Rodzinny</option><option>Kompas Dorosłych</option><option>Kompas i działanie</option><option>Warsztaty</option></select></label>
+<label for="temat">W czym mogę pomóc?<select id="temat" name="temat"><option>Jeszcze nie wiem</option><option>Kompas Młodych</option><option>Kompas Studentów</option><option>Kompas Dorosłych</option><option>Kompas Małżeński</option><option>Kompas i działanie</option><option>Warsztaty</option></select></label>
 <label for="wiadomosc">Wiadomość<textarea id="wiadomosc" name="wiadomosc"></textarea></label>
 <button class="btn" type="submit">Poproś o rozmowę</button>
 <p id="sent" role="status"></p>
@@ -340,12 +343,12 @@ footer nav{display:flex;position:static;flex-direction:row;flex-wrap:wrap;gap:4p
 <!-- Elementor: kontener 1, tekst i zdjęcie -->
 <section class="top"><div class="in">
 <h1>Kompas Kariery®, test predyspozycji zawodowych z omówieniem</h1>
-<p>Sprawdź, w czym masz naturalną łatwość, co Cię ciekawi i czego potrzebujesz w pracy. Potem omówimy wynik we dwoje i zamienimy go w plan. Online albo w Otwocku.</p>
+<p>Sprawdź, w czym masz naturalną łatwość, co Cię ciekawi i czego potrzebujesz w pracy. Potem razem omówimy wynik i zamienimy go w plan. Online albo w Otwocku.</p>
 <div class="act"><a class="btn" href="#kontakt">Umów bezpłatną rozmowę</a><a class="link" href="#cena">Zobacz ceny</a></div>
 </div><img src="img/kompas.jpg" alt="Dłoń z kompasem na tle polnej drogi"></section>
 
 <section class="facts"><div class="in"><dl>
-<div><dt>Cena</dt><dd>od 590 zł</dd></div>
+<div><dt>Cena</dt><dd>od 790 zł</dd></div>
 <div><dt>Test online</dt><dd>60–90 minut</dd></div>
 <div><dt>Omówienie</dt><dd>online lub Otwock</dd></div>
 <div><dt>Pierwsza rozmowa</dt><dd>bezpłatna</dd></div>
@@ -399,20 +402,20 @@ footer nav{display:flex;position:static;flex-direction:row;flex-wrap:wrap;gap:4p
 <h2>Ile kosztuje Kompas Kariery</h2>
 <p class="lead">Cena obejmuje test, raport i omówienie. Płacisz dopiero, gdy po bezpłatnej rozmowie zdecydujesz się na test.</p>
 <div class="plans">
-<article><h3>Kompas Młodych</h3><p class="for">Dla uczniów i studentów</p><div class="price">590 zł</div><ul><li>Test Kompas Kariery</li><li>Pełny raport</li><li>Omówienie wyników</li></ul><a class="link" href="#kontakt" data-p="Kompas Młodych">Zapytaj o termin</a></article>
-<article class="main"><h3>Kompas Rodzinny</h3><p class="for">Dla nastolatka i rodzica</p><div class="price">790 zł</div><ul><li>Test, raport i omówienie dla nastolatka</li><li>Osobna rozmowa z rodzicem o tym, jak wspierać wybór</li></ul><a class="btn" style="margin-top:auto" href="#kontakt" data-p="Kompas Rodzinny">Zapytaj o termin</a></article>
-<article><h3>Kompas Dorosłych</h3><p class="for">Dla osób szukających zmiany</p><div class="price">760 zł</div><ul><li>Test Kompas Kariery</li><li>Pełny raport</li><li>Omówienie wyników</li></ul><a class="link" href="#kontakt" data-p="Kompas Dorosłych">Zapytaj o termin</a></article>
-<article><h3>Kompas i działanie</h3><p class="for">Dla tych, którzy chcą wsparcia po teście</p><div class="price">1390 zł</div><ul><li>Test, raport i omówienie</li><li>3 sesje coachingu</li></ul><a class="link" href="#kontakt" data-p="Kompas i działanie">Zapytaj o termin</a></article>
+<article class="main"><h3>Kompas Młodych</h3><p class="for">Dla uczniów w wieku 16–20 lat, którzy szukają kierunku. Które rozszerzenia wybrać? Które studia?</p><div class="price">790 zł</div><ul><li>Test Kompas Kariery</li><li>Pełny raport</li><li>Omówienie wyników w obecności rodzica lub rodziców</li></ul><p class="extra">Opcja dodatkowa: osobna rozmowa z rodzicem o tym, jak wspierać wybór, <b>150 zł</b></p><a class="btn" href="#kontakt" data-p="Kompas Młodych">Zapytaj o termin</a></article>
+<article><h3>Kompas Studentów</h3><p class="for">Dla studentów</p><div class="price">890 zł</div><ul><li>Test Kompas Kariery</li><li>Pełny raport</li><li>Omówienie wyników</li></ul><a class="link" href="#kontakt" data-p="Kompas Studentów">Zapytaj o termin</a></article>
+<article><h3>Kompas Dorosłych</h3><p class="for">Dla osób szukających zmiany</p><div class="price">990 zł</div><ul><li>Test Kompas Kariery</li><li>Pełny raport</li><li>Omówienie wyników</li></ul><a class="link" href="#kontakt" data-p="Kompas Dorosłych">Zapytaj o termin</a></article>
+<article><h3>Kompas Małżeński</h3><p class="for">Dla par szukających rozwiązań budujących ich relację</p><div class="price">1900 zł</div><ul><li>Test Kompas Kariery dla każdego z Was</li><li>Pełne raporty</li><li>Omówienie wyników</li><li>Coaching relacji</li></ul><a class="link" href="#kontakt" data-p="Kompas Małżeński">Zapytaj o termin</a></article>
+<article><h3>Kompas i działanie</h3><p class="for">Dla tych, którzy chcą wsparcia po teście</p><div class="price">1490 zł</div><ul><li>Test, raport i omówienie</li><li>3 sesje coachingu</li></ul><a class="link" href="#kontakt" data-p="Kompas i działanie">Zapytaj o termin</a></article>
 </div>
-<p class="small">Wersja robocza: nazwy pakietów i ceny są propozycją do zatwierdzenia.</p>
 </div></section>
 
 <!-- Elementor: kontener 6 -->
 <section id="czy-warto"><div class="in">
 <h2>Czy warto?</h2>
 <div class="fit">
-<div><h3>Tak, jeśli</h3><ul><li>wybierasz szkołę, studia lub pierwszą pracę</li><li>myślisz o zmianie zawodu i chcesz mieć konkret</li><li>znasz swoje mocne strony tylko z opinii innych</li><li>chcesz pomóc dziecku, ale nie wybierać za nie</li></ul></div>
-<div><h3>Lepiej poczekaj, jeśli</h3><ul><li>masz mniej niż 14–15 lat</li><li>przechodzisz właśnie poważny kryzys zdrowotny lub psychiczny</li><li>szukasz testu, który podejmie decyzję za Ciebie</li><li>ktoś Cię do tego zmusza</li></ul></div>
+<div><h3>Tak, jeśli</h3><ul><li>wybierasz rozszerzenia, studia lub pierwszą pracę</li><li>myślisz o zmianie zawodu i chcesz mieć konkret</li><li>znasz swoje mocne strony tylko z opinii innych</li><li>chcesz pomóc dziecku, ale nie wybierać za nie</li></ul></div>
+<div><h3>Lepiej poczekaj, jeśli</h3><ul><li>masz mniej niż 16 lat</li><li>przechodzisz właśnie poważny kryzys zdrowotny lub psychiczny</li><li>szukasz testu, który podejmie decyzję za Ciebie</li><li>ktoś Cię do tego zmusza</li></ul></div>
 </div>
 <div class="tease"><img src="img/rozmowa.jpg" alt="Dwie kobiety rozmawiają przy oknie" loading="lazy"><div><h3>Czy to działa? Co mówią badania</h3><p>Sprawdź, jak stabilne są wyniki testu, dlaczego rozmowa daje więcej niż sam raport i czego badania jeszcze nie wiedzą.</p><a class="link" href="#czy-kompas-dziala">Przeczytaj artykuł</a></div></div></div></section>
 
@@ -432,7 +435,7 @@ footer nav{display:flex;position:static;flex-direction:row;flex-wrap:wrap;gap:4p
 <div>
 <details open><summary>Czy Kompas Kariery można zrobić za darmo?</summary><p>Nie. Płacisz za test, raport i omówienie z trenerką. Bezpłatna jest pierwsza rozmowa, w której sprawdzimy, czy to narzędzie dla Ciebie.</p></details>
 <details><summary>Czy wersja online jest gorsza od spotkania na żywo?</summary><p>Test jest dokładnie ten sam, bo każdy wypełnia go przez internet. Różni się tylko miejsce rozmowy: wideorozmowa albo spotkanie w Otwocku.</p></details>
-<details><summary>Od jakiego wieku można zrobić test?</summary><p>Najczęściej poleca się go od 15. roku życia, a nie poleca przed 14. Osoba niepełnoletnia potrzebuje zgody rodzica lub opiekuna.</p></details>
+<details><summary>Od jakiego wieku można zrobić test?</summary><p>Kompas Młodych jest dla uczniów w wieku 16–20 lat. Osoba niepełnoletnia potrzebuje zgody rodzica lub opiekuna, a wyniki omawiamy w obecności rodzica.</p></details>
 <details><summary>Czy skuteczność Kompasu potwierdzają badania?</summary><p>Częściowo. Dane o stabilności wyników pochodzą od twórców testu, a niezależne badania potwierdzają wartość rozmowy z doradcą. Wszystko ze źródłami opisuję w artykule <a href="#czy-kompas-dziala">Czy Kompas Kariery działa?</a></p></details>
 <details><summary>Czy to test psychologiczny?</summary><p>Nie. To narzędzie doradztwa zawodowego. Nie stawia diagnozy i nie zastępuje pomocy psychologa.</p></details>
 <details><summary>Czy Kompas Kariery to to samo co Career Direct?</summary><p>Tak. Kompas Kariery® to polska nazwa narzędzia Career Direct®, używanego w ponad 80 krajach.</p></details>
